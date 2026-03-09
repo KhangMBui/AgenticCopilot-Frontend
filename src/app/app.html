@@ -1,0 +1,35 @@
+<!-- ── Header ────────────────────────────────────────────────────────────── -->
+<mat-toolbar class="app-toolbar">
+
+  <div class="toolbar-brand">
+    <div class="toolbar-logo-wrap">
+      <mat-icon>smart_toy</mat-icon>
+    </div>
+    <div>
+      <div class="toolbar-title">Agentic <span>Copilot</span></div>
+      <div class="toolbar-subtitle">AI Agent Workbench</div>
+    </div>
+  </div>
+
+  <span class="spacer"></span>
+
+  <div class="health-badge" [matTooltip]="healthLabel">
+    <div class="health-dot" [class]="healthStatus()"></div>
+    <span class="health-label">{{ healthLabel }}</span>
+  </div>
+
+</mat-toolbar>
+
+<!-- ── Main Layout ─────────────────────────────────────────────────────── -->
+<div class="main-layout">
+
+  <aside class="sidebar">
+    <app-workspace-panel (workspaceSelected)="onWorkspaceSelected($event)" />
+    <app-upload-panel [activeWorkspace]="activeWorkspace()" />
+  </aside>
+
+  <main class="chat-area">
+    <app-chat-panel [activeWorkspace]="activeWorkspace()" />
+  </main>
+
+</div>
